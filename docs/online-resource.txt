@@ -1,0 +1,153 @@
+ONLINE RESOURCE 1  |  Information Systems Frontiers
+When Does a Follow Become a Preference? A Cyberlogic Account of Identity,
+Social Ties, and Inferred Routines
+
+Jifar Wakuma Ayana (1), Jianguo Ding (2),
+Huansheng Ning (1, corresponding author, ninghuansheng@ustb.edu.cn)
+(1) School of Computer and Communication Engineering, University of Science
+    and Technology Beijing, Beijing 100083, China
+(2) Department of Computer Science, Blekinge Institute of Technology,
+    Karlskrona 37179, Sweden
+
+Reproducing the analyses
+------------------------
+Extract the ZIP into a writable directory and work on a copy. The scripts
+replace the output files. Run restore_results.py from the repository root
+to restore the two compressed synthetic snapshots before offline checks. Use Python 3.12 with assertions enabled. These
+commands run from the repository root. The tested environment
+used Python 3.12.16. The package versions are in requirements.txt.
+
+    python -m pip install -r requirements.txt
+    python restore_results.py
+    python replication/experiment.py
+    python replication/verify.py
+    python replication/figures.py
+    python analysis/replay.py
+    python analysis/threshold.py
+    python analysis/get_data.py
+    python analysis/kuaisar.py
+    python analysis/robustness.py
+    python analysis/verify.py
+    python analysis/figure5.py
+
+The two verification scripts can also check the supplied CSVs offline.
+The simulations, replay and calibration checks use no external
+records. For a local copy of the four Parquet files, skip get_data.py and pass
+the directory containing the four files as the first argument to both
+kuaisar.py and robustness.py. Use the exact filenames in analysis/SHA256SUMS.
+The scripts use four DuckDB workers with a 4 GB database memory limit. Allow
+additional RAM and disk space for Python, the download and temporary files.
+The scripts generate Figures 2 to 5 in figures/ at the extraction root.
+Font availability can affect the appearance of the exports. Figure 1 is
+a conceptual diagram. Its PDF, editable SVG and standalone XeLaTeX source
+are in Fig1_source/. See that folder's README.txt for editing instructions.
+No individual records or numerical results are used to draw Figure 1.
+The former results graphic can be reproduced as an optional illustration
+of Table 4 by running python replication/table4_comparison.py.
+
+Figure 2 and Figure 3 are model diagrams. The Matplotlib scripts for
+Figures 2 to 5 use plot_style.py. To rebuild from the supplied aggregates,
+run python replication/figures.py and python analysis/figure5.py.
+Then run python check_figures.py to compare the SVGs with the stored
+trajectories, estimates and confidence limits. These three commands need
+only NumPy and Matplotlib in addition to Python. Install Times New Roman
+or set FIGURE_FONT_DIR to a folder containing licensed .ttf files for the
+regular, italic, bold and bold italic faces. The scripts issue a warning
+if a fallback font is used.
+
+Synthetic results and the replay test
+-------------------------------------
+See replication/README.txt for the policy definitions, simulation design,
+seed ranges, file layout and interpretation of Figures 2–4 and Tables 3–4.
+The simulation varies assumptions and does not estimate platform parameters.
+In analysis/results/, replay_examples.csv tests the six cases in Section 4.3
+at A = .20 and B = .10, with competing weights .42 and 1. The unrestricted
+slope is 5. Gaps are full minus perturbed probabilities in percentage points.
+The 17.27-point contrast concerns one fixed state. The 15.12-point contrast
+averages the coupled histories and positions of the main simulation.
+threshold_calibration.csv integrates over independent calibration samples
+with known low response propensity. Both type-specific probabilities are
+fixed. Only the shared support parameter is estimated. BA is balanced
+accuracy and FPR is the false-positive rate. The probabilities are fractions.
+
+Data provenance and attribution
+-------------------------------
+Sun, Z., Si, Z., Zang, X., Leng, D., Niu, Y., Song, Y., Zhang, X., & Xu, J.
+(2023). KuaiSAR: A Unified Search And Recommendation Dataset.
+CIKM paper https://doi.org/10.1145/3583780.3615123
+Data record https://doi.org/10.5281/zenodo.8181109
+Project https://kuaisar.github.io/
+Schema https://kuaisar.github.io/detailed_statistics.html
+Conversion by valeriol29 at https://huggingface.co/datasets/valeriol29/KuaiSAR
+Revision 203632263875316008858161abb322da816a7acc. We used the full splits.
+Each local full_NAME.parquet corresponds to full_NAME/train/0000.parquet.
+The four SHA-256 digests document this conversion. The original Zenodo
+archive was not independently compared byte for byte. The scripts check
+file digests, row counts and the source flags used to identify synthetic rows.
+This archive excludes the original records and any viewer-level extracts.
+KuaiSAR-derived tables and Figure 5 are shared under CC BY-NC-SA 4.0.
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+The analysis joins, filters, groups and time-splits the records and
+transforms them into aggregate loss comparisons and interval estimates.
+
+KuaiSAR outputs in analysis/results/
+------------------------------------
+kuaisar_counts.csv records the eligibility checks and potential overlap
+with search and the restricted graph. Direct graph matches depend on
+the comparability of account and creator identifiers. Neither the graph
+nor search outputs define the primary comparison.
+kuaisar_transfer.csv contains viewer-weighted Brier losses by level of
+category hierarchy, minimum records per group and smoothing parameter.
+The first row is the main comparison. The history_gap is the mean of
+viewer-specific means of within-category rate differences. It uses raw
+rates for marked minus unmarked records. The unit is a probability.
+kuaisar_equal_budget.csv compares one observation from each source group
+with two unmarked records sampled without replacement. All draws are
+integrated exactly. With observed label y and random estimate P, the
+expected loss equals (E[P] - y)^2 + Var(P). For two unmarked labels
+from n records with positive fraction p, the variance of their sum is
+2p(1-p)(n-2)/(n-1). The smoothed estimate divides that variance by 16.
+For independent draws across groups, the two label variances add.
+
+robustness.csv recomputes the principal results separately. Table 5 uses
+primary, common_full and two_records. Columns loss_left and loss_right
+are respectively mixed-source and unmarked-only losses. In change_in_delta
+these columns instead contain the paired loss contrasts from two_records
+and common_full. The difference between these contrasts is reported in
+the text. The first two common-sample comparisons use identical eligible
+viewer–category pairs and outcomes. The raw CSVs are on the probability
+loss scale. Table 5 and Figure 5 multiply results by 1,000. Rounding occurs
+after subtraction. Intervals resample entire viewers 10,000 times with
+replacement and a fixed seed of 30170, then use percentiles 2.5 and 97.5.
+
+Designs shown in Figure 5
+-------------------------
+primary     Mark creators with follow=1 from 22–27 May 2023. History starts
+            28 May. The test starts 3 June and ends with the last logged
+            event on 10 June. All dates use the Beijing time field.
+            Include normal items with valid creator and first-level category.
+            Test creators must be absent from the viewer's pretest linked
+            recommendations. Predictions use (successes + 1)/(records + 2).
+early       Start history on 27 May and testing on 1 June.
+late        Start history on 29 May and testing on 5 June.
+fine        Require matching nonzero first- and second-level categories.
+joint       Mark only pairs with follow and click on the same record in
+            the marking window. Omit other flagged pairs from the history.
+repeat      Require creators in both history groups to have been seen by
+            the viewer during the initial marking period.
+skip_flags  Omit follow-positive rows within the history window only.
+first       Keep the first eligible test row for each viewer and creator.
+            Break ties by item key and source row before category matching.
+no_search   Additionally exclude test creators in prior linked search results.
+minimum_2   Require at least two history records per group and category.
+minimum_5   Require at least five history records per group and category.
+smooth_0    Use raw rates.
+smooth_5    Use (successes + 5)/(records + 10).
+
+The logged follow indicator does not establish friendship or persistent
+follow status. Test creators can be familiar outside this record. The
+platform's click label is implicit feedback. The comparisons condition on
+the exposed items and selected viewers. Shared-creator dependence, selection
+and multiple comparisons remain limitations. The code does not infer motives,
+test a live correction or identify anyone. AI assistance with code, analysis,
+drafting and figure preparation is disclosed in the manuscript.

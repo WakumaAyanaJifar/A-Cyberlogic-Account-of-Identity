@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite the associated manuscript if you use these replication materials."
+title: "When Does a Follow Become a Preference? A Cyberlogic Account of Identity, Social Ties, and Inferred Routines"
+type: software
+authors:
+  - given-names: "Jifar Wakuma"
+    family-names: "Ayana"
+  - given-names: "Jianguo"
+    family-names: "Ding"
+  - given-names: "Huansheng"
+    family-names: "Ning"
+repository-code: "https://github.com/WakumaAyanaJifar/A-Cyberlogic-Account-of-Identity"
+abstract: "Research code and aggregate replication materials accompanying the manuscript."
+keywords:
+  - Cyberlogic
+  - social recommendation
+  - preference correction
+  - digital identity
+  - KuaiSAR

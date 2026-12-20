@@ -1,0 +1,33 @@
+# Local runtime and credentials
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# Raw data, local databases and transient downloads
+analysis/data/
+*.parquet
+*.partial
+*.duckdb
+*.duckdb.wal
+*.db
+*.sqlite
+
+# Generated files
+figures/
+replication/replicates.csv
+replication/differences.csv
+*.aux
+*.log
+*.out
+*.synctex.gz
+
+# Licensed local fonts
+*.ttf
+*.otf
