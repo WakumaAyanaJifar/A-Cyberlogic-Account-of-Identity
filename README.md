@@ -29,7 +29,6 @@ intervention.
 | `replication/` | Simulation, analytical checks, seed-level summaries, aggregate results, and Figures 2–4 |
 | `analysis/` | Replay and threshold checks, pinned data retrieval, KuaiSAR analyses, Figure 5, and verification |
 | `analysis/results/` | Aggregate CSV files behind the KuaiSAR analyses |
-| `Fig1_source/` | Editable TikZ and SVG sources for the conceptual Figure 1 |
 | `plot_style.py` | Shared Matplotlib typography and colours |
 | `check_figures.py` | Verification of plotted estimates and confidence intervals against the CSVs |
 | `docs/online-resource.txt` | Detailed design, data provenance, field documentation, and manuscript mapping |
